@@ -1,6 +1,8 @@
 # Vehicle Guardian - Fault-Tolerant Safety Supervisor & Post-Crash Egress System on QNX 8.0
 
-**Vehicle Guardian** is a real-time automotive safety supervisor built natively on the **QNX Neutrino 8.0 RTOS**. It combines QNX microkernel process isolation, synchronous IPC (`MsgSend`/`MsgReceive`), a POSIX Resource Manager (`/dev/guardian`), and cryptographic SHA-256 event hash-chaining to enforce safe vehicle states, prevent post-crash occupant entrapment, and maintain tamper-evident black-box logs.
+**Vehicle Guardian** is a real-time automotive safety supervisor built natively on the **QNX Neutrino 8.0 RTOS**. It combines QNX microkernel process isolation, synchronous IPC (`MsgSend`/`MsgReceive`), a POSIX Resource Manager (`/dev/guardian`), and a 64-bit FNV-1a event hash chain to enforce safe vehicle states, prevent post-crash occupant entrapment, and maintain tamper-evident demonstration logs.
+
+> **Hands-On Walkthrough:** Follow the step-by-step [Vehicle Guardian Codelab](CODELAB.md) to deploy on QNX 8.0, run fault-injection experiments, and verify the hash-chained event log.
 
 ---
 
@@ -13,7 +15,7 @@
   - **Backup Capacitor Reserve Power:** Simulates dedicated reserve capacitor power so door-open state, hazard alarms, `/dev/guardian` telemetry, and crash logging remain active if main battery voltage drops to `0V`.
 - **Multi-Fault Protection & Driver Watchdog:** Detects engine overheat, voltage surges, silent or killed sensors, and driver unresponsiveness with a 4.5-second escalation window and safe acceleration lockout.
 - **Native QNX Resource Manager (`/dev/guardian`):** Exposes live vehicle telemetry, door and airbag state, and reserve-power status through a standard POSIX device file readable with utilities such as `cat /dev/guardian`.
-- **Tamper-Evident Audit Trail (`verify_log.py`):** Records state transitions, fault injections, and crash-egress events in a SHA-256 hash-chained log (`guardian_events.log`) with offline cryptographic verification.
+- **Tamper-Evident Audit Trail (`verify_log.py`):** Records state transitions, fault injections, and crash-egress events in an FNV-1a hash-chained log (`guardian_events.log`) with offline verification.
 - **Live Operator Dashboard (`dashboard.py`):** Zero-dependency local web console at [http://127.0.0.1:8080](http://127.0.0.1:8080), featuring a live side-profile vehicle visualizer, vehicle controls, and one-click fault injection.
 
 ---
